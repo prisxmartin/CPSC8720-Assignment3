@@ -1,0 +1,77 @@
+﻿@model Flight.Models.FlightModel
+
+@{
+    bool isEdit = !string.IsNullOrEmpty(Model?.FlightNumber);
+
+    string[] cities = new[]
+    {
+        "Chicago", "New York", "Los Angeles", "Miami",
+        "Dubai", "London", "Hong Kong",
+        "San Francisco", "Dallas", "Seattle"
+    };
+
+    var fromList = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(cities, Model?.From);
+    var toList = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(cities, Model?.To);
+
+    string pageTitle = (isEdit ? "Edit" : "Add") + " Flight";
+}
+
+<h2>@pageTitle</h2>
+
+<form asp-action="Edit" method="post">
+
+    <!-- Flight Number -->
+    <div class="mb-3">
+        <label asp-for="FlightNumber" class="form-label"></label>
+
+        @if (isEdit)
+        {
+            <input asp-for="FlightNumber" class="form-control" readonly />
+        }
+        else
+        {
+            <input asp-for="FlightNumber" class="form-control" />
+        }
+
+        <span asp-validation-for="FlightNumber" class="text-danger"></span>
+    </div>
+
+    <!-- From -->
+    <div class="mb-3">
+        <label asp-for="From" class="form-label"></label>
+        <select asp-for="From" asp-items="fromList" class="form-select"></select>
+        <span asp-validation-for="From" class="text-danger"></span>
+    </div>
+
+    <!-- To -->
+    <div class="mb-3">
+        <label asp-for="To" class="form-label"></label>
+        <select asp-for="To" asp-items="toList" class="form-select"></select>
+        <span asp-validation-for="To" class="text-danger"></span>
+    </div>
+
+    <!-- Date -->
+    <div class="mb-3">
+        <label asp-for="Date" class="form-label"></label>
+        <input asp-for="Date" type="date" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <!-- Price -->
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        @(isEdit ? "Update" : "Add")
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
